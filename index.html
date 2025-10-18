@@ -1326,14 +1326,26 @@
                     <div class="company-content" id="company1-content">
                         <ul class="projects-list">
                             <li class="project-item">
+                                <div class="project-header" onclick="showProjectDetails('project1-0')">
+                                    <div class="project-name"><i class="fas fa-code-branch"></i> Azentyk Doctor Appointment Assistant</div>
+                                    <span class="expand-icon"><i class="fas fa-external-link-alt"></i></span>
+                                </div>
+                            </li>
+                            <li class="project-item">
                                 <div class="project-header" onclick="showProjectDetails('project1-1')">
-                                    <div class="project-name"><i class="fas fa-code-branch"></i> Autonomous Customer Support Agent</div>
+                                    <div class="project-name"><i class="fas fa-code-branch"></i> Automated Medical Document Extraction System</div>
                                     <span class="expand-icon"><i class="fas fa-external-link-alt"></i></span>
                                 </div>
                             </li>
                             <li class="project-item">
                                 <div class="project-header" onclick="showProjectDetails('project1-2')">
-                                    <div class="project-name"><i class="fas fa-code-branch"></i> Predictive Maintenance System</div>
+                                    <div class="project-name"><i class="fas fa-code-branch"></i> Automated ICD Code Prediction System</div>
+                                    <span class="expand-icon"><i class="fas fa-external-link-alt"></i></span>
+                                </div>
+                            </li>
+                            <li class="project-item">
+                                <div class="project-header" onclick="showProjectDetails('project1-3')">
+                                    <div class="project-name"><i class="fas fa-code-branch"></i> CPT Code Prediction System</div>
                                     <span class="expand-icon"><i class="fas fa-external-link-alt"></i></span>
                                 </div>
                             </li>
@@ -1497,43 +1509,82 @@
     <script>
         // Project data
         const projects = {
-            'project1-1': {
-                title: 'Autonomous Customer Support Agent',
-                description: 'Developed an AI-powered customer support system that autonomously handles 85% of customer queries using natural language processing and reinforcement learning. The system integrates with existing CRM platforms and provides real-time assistance to customers across multiple channels.',
-                technologies: ['Python', 'TensorFlow', 'NLP', 'BERT', 'Reinforcement Learning', 'AWS'],
+            'project1-0':{
+                title: 'Azentyk Doctor Appointment Assistant',
+                description: 'Developed an intelligent AI-powered Doctor Appointment Assistant for Azentyk AI that automates the process of booking, cancelling, and rescheduling appointments through both web and voice-based interfaces. The system interacts naturally with patients, collects required details, and automatically confirms appointments with hospitals via Twilio voice calls.',
+                technologies: ['Python', 'FastAPI', 'Langchain','LangGraph', 'LLM', 'Twilio (TTS/STT)', 'MongoDB', 'ChromaDB', 'Agentic AI'],
                 outcomes: [
-                    'Reduced response time by 70% and improved customer satisfaction scores by 40%',
-                    'Handled 85% of customer queries without human intervention',
-                    'Integrated with existing CRM systems for seamless operation',
-                    'Reduced operational costs by $1.2M annually'
+                    'Enabled patients to book, cancel, or reschedule doctor appointments via chat or voice interactions.',
+                    'Built a conversational AI assistant capable of understanding user intent and guiding the flow dynamically.',
+                    'Integrated Twilio for automated voice calls to hospital receptionists to confirm or update appointments.',
+                    'Implemented text-to-speech and speech-to-text for human-like voice conversations.',
+                    'Delivered a seamless 24/7 virtual medical receptionist experience without human intervention.',
+                    'Improved operational efficiency for hospitals by automating patient communication and confirmations.',
+                    'Demonstrated practical use of Agentic AI principles—autonomy, adaptability, and goal-driven behavior—in a real-world healthcare setting.'
                 ]
+            }
+            ,
+            'project1-1': {
+                title: 'Automated Medical Document Extraction System',
+                description: 'Built an AI-powered system to process medical PDFs (both digital and scanned) and automatically extract structured clinical information such as patient details, surgery dates, procedures, and diagnoses. The system uses a hybrid approach of keyword rules, OCR, and AI models to ensure accurate extraction and reporting.',
+                technologies: ['Python', 'pdfminer', 'Tesseract OCR', 'Azure Document Intelligence', 'AzureChatOpenAI (GPT)', 'FPDF', 'PyPDF2'],
+                outcomes: [
+                            'Automatically extracted key medical details like patient name, date of surgery, procedure, and diagnosis from PDFs.',
+                            'Reduced manual effort of reading and reviewing medical records by more than 80%.',
+                            'Handled both text-based and scanned PDFs seamlessly using OCR fallback',
+                            'Increased accuracy of data extraction by combining keyword rules and AI models.',
+                            'Improved speed of document review from hours to just a few minutes.',
+                            'Ensured consistent extraction across different hospital record formats.',
+                            'Reduced dependency on manual data entry and minimized chances of human error.'
+                        ]
             },
             'project1-2': {
-                title: 'Predictive Maintenance System',
-                description: 'Created a machine learning model that predicts equipment failures with 92% accuracy. The system analyzes sensor data in real-time and provides maintenance recommendations before failures occur, significantly reducing downtime and maintenance costs.',
-                technologies: ['Python', 'PyTorch', 'Time Series Analysis', 'IoT', 'Azure', 'SQL'],
+                title: 'Automated ICD Code Prediction System',
+                description: 'Developed an ICD code prediction system that automatically predicts the most relevant ICD (International Classification of Diseases) codes for medical diagnosis descriptions. The system uses NLP and machine learning to process descriptions, generate embeddings, and match them with the most similar coded entries using cosine similarity. It supports both single and bulk prediction modes and incorporates efficient storage formats for fast real-time predictions. This solution achieved 90% accuracy while significantly reducing human effort in medical coding, making the process faster, scalable, and reliable for healthcare workflows.',
+                technologies: ['Python', 'Pandas', 'NumPy', 'NLTK', 'Word2Vec (Gensim)', 'PyArrow', 'h5py'],
                 outcomes: [
-                    'Achieved 92% accuracy in predicting equipment failures',
-                    'Reduced downtime by 65% and saved $2M annually in maintenance costs',
-                    'Implemented real-time monitoring of 500+ industrial devices',
-                    'Extended equipment lifespan by 40% through proactive maintenance'
+                            "Achieved 90% prediction accuracy in ICD code assignment",
+                            "Reduced human effort in medical coding by over 60%",
+                            "Automated ICD code lookup, increasing coding speed significantly",
+                            "Supported both single and bulk prediction modes for flexibility",
+                            "Used Word2Vec embeddings + cosine similarity for accurate predictions",
+                            "Enabled real-time predictions in seconds by reusing saved models",
+                            "Saved embeddings with Parquet and HDF5 for efficient storage and fast access",
+                            "Scaled the system to handle 100,000+ diagnosis descriptions"
+                        ]
+
+            },
+            'project1-3': {
+                title: 'CPT Code Prediction System',
+                description: 'Developed medical code prediction system that automatically predicts the most relevant CPT (Current Procedural Terminology) and ASA (American Society of Anesthesiologists) codes for medical procedure descriptions. The system uses NLP and machine learning to process descriptions and match them with the most similar coded entries, incorporating patient age and gender filtering for accuracy.',
+                technologies: ['Python', 'Gensim Word2Vec', 'NLTK', 'Pandas', 'NumPy', 'H5py', 'PyArrow'],
+                outcomes: [
+                    'Achieved high accuracy in CPT code prediction with semantic similarity matching',
+                    'Reduced manual effort in mapping procedure descriptions to CPT codes',
+                    'Enabled both single and bulk prediction modes for flexibility',
+                    'Improved prediction speed by storing embeddings and models efficiently',
+                    'Provided a reusable model and embedding store for real-time predictions'
                 ]
+
             },
             'project2-1': {
-                title: 'Generative AI Document Assistant',
-                description: 'Developed an advanced Generative AI Assistant using Large Language Models to generate human-like responses to user queries based on document collections. The system provides accurate and concise answers by summarizing relevant information from documents using advanced retrieval and generation techniques.',
-                technologies: ['Python', 'LangChain', 'ChromaDB', 'Ensemble Retriever', 'Azure OpenAI', 'LLM', 'RAG'],
-                outcomes: [
-                    'Created intelligent document assistant with human-like response capabilities',
-                    'Implemented advanced retrieval system using Ensemble Retriever and ChromaDB',
-                    'Integrated Azure OpenAI for high-quality text generation and summarization',
-                    'Enabled efficient document querying and information extraction',
-                    'Improved information accessibility with accurate, context-aware responses'
-                ]
-            },
+    title: 'SAI (Gen AI) - Intelligent FAQ Assistant for Sundaram Finance',
+    description: 'Developed an AI-powered FAQ Assistant (SAI Assistant) designed to support Sundaram Finance employees, including learning and development teams, field officers, and other staff. The system provides instant, accurate answers to user queries by retrieving and summarizing relevant information from internal documents using Generative AI and advanced NLP pipelines.',
+    technologies: ['Python', 'Haystack', 'Zeplyr 7B Beta', 'InMemoryDocumentStore', 'gte-large', 'RAG'],
+    outcomes: [
+        'Built an enterprise-grade FAQ assistant powered by Generative AI for internal employee support',
+        'Implemented an end-to-end Haystack pipeline for document ingestion, embedding, and retrieval',
+        'Utilized SentenceTransformers (thenlper/gte-large) for high-quality semantic embeddings',
+        'Integrated Zeplyr 7B Beta model to generate accurate, context-aware answers',
+        'Enabled seamless document querying and real-time response generation',
+        'Improved knowledge accessibility and reduced manual query resolution time',
+        'Enhanced learning and development processes with an AI-driven FAQ experience'
+    ]
+}
+,
             'project2-2': {
                 title: 'Digital Champions Performance Dashboard',
-                description: 'Developed a comprehensive Power BI dashboard for monitoring and analyzing the performance of Digital Champions within the organization. Created dynamic and interactive visualizations to track digital transformation initiatives, champion activities, and innovation impact across the organization.',
+                description: 'I developed a detailed and interactive Power BI dashboard to track and analyze the performance of Digital Champions across the organization. The dashboard visualizes key metrics related to digital transformation, champion activities, and innovation impact in a clear and engaging way. It helps teams and leaders make data-driven decisions, measure progress, and promote a culture of transparency and innovation through real-time performance insights.',
                 technologies: ['Power BI', 'Python', 'Data Visualization', 'Dashboard Development', 'Data Analysis'],
                 outcomes: [
                     'Created comprehensive performance monitoring dashboard for Digital Champions',
@@ -1545,7 +1596,7 @@
             },
             'project3-1': {
                 title: 'Dynamic and Adaptive Risk Management Features for the Banking Sector',
-                description: 'Developed a sophisticated fraud detection system with dynamic risk management capabilities for the banking sector. Leveraged real-time streaming data processing using PySpark and Kafka to effectively identify and prevent fraudulent activities through advanced machine learning algorithms.',
+                description: 'I created a smart fraud detection system for banks that monitors transactions in real time and adjusts to new risk patterns automatically. By using PySpark and Kafka, it processes live data streams efficiently to catch suspicious activities instantly. With the help of machine learning, the system learns from past behavior to prevent future fraud and strengthen financial security.',
                 technologies: ['Python', 'PySpark', 'Kafka', 'Machine Learning', 'Flask', 'SQL', 'Data Analysis', 'Automation'],
                 outcomes: [
                     'Implemented real-time fraud detection system using PySpark and Kafka streaming',
@@ -1557,7 +1608,7 @@
             },
             'project4-1': {
                 title: 'Peepaltree Movie Scraping (Data Science Project)',
-                description: 'Developed an automated web scraping system to gather comprehensive movie-related information from multiple websites using Selenium. The project involved data collection, cleaning, and analysis to enable machine learning-based predictions of movie performance for valuable film industry insights.',
+                description: 'I built an automated web scraping system that collects detailed movie information from various websites using Selenium. The system gathers, cleans, and analyzes data to help predict how well a movie might perform. This project provides valuable insights for the film industry by combining automation with data-driven analysis.',
                 technologies: ['Python', 'Selenium', 'Data Analysis', 'SQL', 'Web Scraping'],
                 outcomes: [
                     'Successfully automated data collection from multiple movie booking websites using Selenium',
